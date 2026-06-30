@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кто ты из ENHYPEN?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #111, #223);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #bb86fc;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        button {
+            background: #03dac6;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin: 10px;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: #01bfa5;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .result-name {
+            font-size: 2rem;
+            color: #ff4081;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Начальный экран -->
+    <div id="start-screen">
+        <h1>Кто ты из ENHYPEN?</h1>
+        <p>Узнай, кто из участников группы ближе всего тебе по духу!</p>
+        <button onclick="startQuiz()">Начать</button>
+    </div>
+
+    <!-- Экран вопросов -->
+    <div id="quiz-screen" class="hidden">
+        <h1 id="question-number">Вопрос 1</h1>
+        <p id="question-text">Текст вопроса</p>
+        <div class="btn-container">
+            <button onclick="nextQuestion(true)">Да</button>
+            <button onclick="nextQuestion(false)">Нет</button>
+        </div>
+    </div>
+
+    <!-- Экран результата -->
+    <div id="result-screen" class="hidden">
+        <h1>Твой результат:</h1>
+        <div id="result-text" class="result-name">Участник</div>
+        <p id="result-desc"></p>
+        <button onclick="restartQuiz()">Пройти еще раз</button>
+    </div>
+</div>
+
+<script>
+    // Массив вопросов
+    const questions = [
+        "Ты любишь быть лидером в компании и брать на себя ответственность?",
+        "Тебе нравится проводить время в тишине и читать книги?",
+        "Ты считаешь себя очень энергичным и жизнерадостным человеком?",
+        "Для тебя важен идеальный порядок во всем?",
+        "Ты любишь заниматься спортом или танцами?"
+    ];
+
+    // Список всех участников ENHYPEN
+    const members = [
+        { name: "Jungwon (Чонвон)", desc: "Ты ответственный, надежный и умеешь вести за собой людей, прямо как лидер группы!" },
+        { name: "Heeseung (Хисын)", desc: "Ты талантливый, мудрый и всегда готов поддержать окружающих своим опытом." },
+        { name: "Jay (Джей)", desc: "Ты стильный, уверенный в себе и обладаешь сильным характером." },
+        { name: "Jake (Джейк)", desc: "Ты очень дружелюбный, милый и приносишь комфорт всем, кто находится рядом." },
+        { name: "Sunghoon (Сонхун)", desc: "Ты элегантный, собранный и привык добиваться идеала в своем деле." },
+        { name: "Sunoo (Сону)", desc: "Ты яркий, харизматичный и умеешь дарить людям искреннюю радость и улыбки." },
+        { name: "Ni-ki (Ни-ки)", desc: "Ты увлеченный, энергичный и обладаешь невероятным природным талантом." }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        document.getElementById('question-number').innerText = `Вопрос ${currentQuestionIndex + 1} из 5`;
+        document.getElementById('question-text').innerText = questions[currentQuestionIndex];
+    }
+
+    function nextQuestion(answer) {
+        // Простая логика подсчета баллов на основе ответов "Да"
+        if (answer) {
+            score += 2;
+        } else {
+            score += 1;
+        }
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < 5) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        // Распределение результатов в зависимости от набранных баллов
+        let resultIndex = score % members.length;
+        let finalMember = members[resultIndex];
+
+        document.getElementById('result-text').innerText = finalMember.name;
+        document.getElementById('result-desc').innerText = finalMember.desc;
+    }
+
+    function restartQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
